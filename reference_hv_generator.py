@@ -50,7 +50,7 @@ class ReferenceHVGenerator():
         self.lowerbound  = input.lowerbound
         self.upperbound  = input.upperbound
         
-        exit("ReferenceHVGenerator")
+        #exit("ReferenceHVGenerator")
         print("Arthur é fluxo baixo para cenário 1 e 2, e fluxo moderado para cenário 3. E 6 (?) medidas\n")
         
         print("Cenário:", self.scenario)
@@ -63,6 +63,9 @@ class ReferenceHVGenerator():
         print("Avaliações: ONDE SETAREMOS ISSO DE FATO?  \"evaluations da class DVLFramework?")
         #, input.num_avaliacoes)
         print("Algoritmo: ONDE SETAREMOS ISSO DE FATO? na class Input?????")#, input.algorithm)
+
+        print("\n\nGerando pré resiquito para os pontos de referência\n\n")
+
         #exit("e ae")
 
         #self.objectives = ["departDelay", "duration", "waitingCount", "timeLoss", "CO2_abs", "fuel_abs"]
@@ -148,6 +151,8 @@ class ReferenceHVGenerator():
             
     
     def obtainTenWorstResults(self):
+
+        # em casa utilizei totalSimulations = 50
         totalSimulations = 50 # 1000
         for i in range(totalSimulations): #range(1000):
 

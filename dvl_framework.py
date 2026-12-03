@@ -286,6 +286,14 @@ class DVLFramework():
         var2.to_excel('./Results/Experimento3/Bruto/Scenario_'+str(self.problem.scenario)+'_Flow_'+self.problem.flow+'_result_'+str(self.num_process_time)+'_DVL2_'+str(self.num_order)+'.xlsx',header=False, index=False)
 
         print('Best hypervolume: {}'.format(best_hv))
+        
+        #########
+        pathHyperVolume='./Results/Experimento3/Bruto/Scenario_'+str(self.problem.scenario)+'_Flow_'+self.problem.flow+'_result_'+str(self.num_process_time)+'_DVL2_'+str(self.num_order)+'_Best-hypervolume.txt'
+        with open(pathHyperVolume, 'w') as file:
+            file.write(str(best_hv))
+        file.close()
+        #########
+        
         return best_hv
 
     def fit_pred_new_solutions_SUMO(self, objectives_not, solutions, reference_points, lower, upper):

@@ -71,6 +71,11 @@ class SUMOProblem():
         self.upperbound  = input.upperbound
         self.flow        = input.flow
         self.referenceHV = input.referenceHV
+
+        self.num_vehicles = self.getNumberOfVehicles() 
+        
+        #veiculos_rota = trips_infos.veiculos_rota
+        #tam_rota = trips_infos.get_tam_rota_constante ()
         
         print("Cenário:", self.scenario)
         print("Fluxo:", self.flow)
@@ -78,10 +83,13 @@ class SUMOProblem():
         print("Número de objetivos:", len(self.objectives))
         print("Número de variáveis de decisão:", self.num_variables)
         print(f"lower and upper bounds: [{self.lowerbound} .. {self.upperbound}]")
+        print(f"Number of vehicles: {self.num_vehicles}")
+               
         print("Execuções: ONDE SETAREMOS ISSO DE FATO? na class Input?")#, input.num_execucoes)
         print("Avaliações: ONDE SETAREMOS ISSO DE FATO?  \"evaluations da class DVLFramework?")
         #, input.num_avaliacoes)
         print("Algoritmo: ONDE SETAREMOS ISSO DE FATO? na class Input?")#, input.algorithm)
+
 
     def getPhasesTheirIdsAndTotal(self):
         numPhases = 0
@@ -95,6 +103,9 @@ class SUMOProblem():
 
         for trafficLight in root.findall("./tlLogic")[0]:
             self.scenario_phases.append(trafficLight.attrib['state']) 
+
+    
+            
 
     def evaluate(self,
                     solutions=None):
@@ -188,7 +199,19 @@ class SUMOProblem():
         # len(root.findall("./tripinfo")) * -1)           
         
         return objectives
-    
+
+    def getNumberOfVehicles(self):
+        total_flow_file     = 0
+        
+        root = ET.parse(self.scenario_path + "/flows.xml").getroot()
+        for flow in root.findall("./flow"): # todos os semáforos
+            total_flow_file += int(flow.attrib['number'])
+            #print(int(flow.attrib['number'])/2)
+
+        #print(f"numVehicles (total_flow_file)     = {total_flow_file}")
+        root = ET.parse(self.scenario_path + "/flow.rou.xml").getroot()
+        return len(root.findall("vehicle"))
+
     def ARTHUR_parse_objectives(self):
         #print("oi, parse_objectives")
         tree = ET.parse(self.output_path)
